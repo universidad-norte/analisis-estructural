@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Análisis de Estructura del Curso | 202603 (SepDic2026)</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ENCABEZADO INSTITUCIONAL -->
+  <header class="header-institucional">
+    <div class="contenedor header-contenido">
+      <a href="index.html" class="marca-universidad" title="Ir al inicio">
+        <!-- Reemplaza src="logo-universidad.png" por la ruta o URL de tu logo -->
+        <img 
+          src="logo-universidad.png" 
+          alt="Logo de la Universidad" 
+          class="logo-img"
+          onerror="this.style.display='none'; document.getElementById('logo-placeholder').style.display='flex';"
+        >
+        <div id="logo-placeholder" class="logo-placeholder">
+          <span>LOGO UNIVERSIDAD</span>
+        </div>
+        <div class="titulo-portal">
+          <span class="subtitulo-institucional">Coordinación Académica · Periodo 202603 (SepDic2026)</span>
+          <h1>Análisis de Estructura del Curso</h1>
+        </div>
+      </a>
+    </div>
+  </header>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <main class="contenedor">
+
+    <!-- VISTA 1: LISTADO DE TARJETAS -->
+    <section id="vista-listado">
+      <div class="barra-herramientas">
+        <div class="info-carpeta">
+          <span class="etiqueta-periodo">Carpeta: 202603 (SepDic2026)</span>
+          <span id="contador-resultados" class="contador">25 documentos</span>
+        </div>
+
+        <div class="controles-filtro">
+          <input 
+            type="search" 
+            id="buscador" 
+            placeholder="Buscar por docente o área..." 
+            aria-label="Buscar análisis"
+          >
+          <select id="filtro-tipo" aria-label="Filtrar por categoría">
+            <option value="todos">Todos (25)</option>
+            <option value="area">Por Área Académica (7)</option>
+            <option value="docente">Por Docente / Responsable (18)</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Cuadrícula donde JavaScript dibuja las 25 tarjetas -->
+      <div id="grid-tarjetas" class="grid-tarjetas"></div>
+    </section>
+
+    <!-- VISTA 2: VISOR DE PÁGINA INTERNA -->
+    <section id="vista-visor" class="vista-visor oculto">
+      <div class="barra-visor">
+        <button id="btn-regresar" class="btn-regresar" type="button">
+          ← Regresar al listado
+        </button>
+        <div class="visor-info">
+          <strong id="visor-titulo">Nombre del Análisis</strong>
+          <span id="visor-archivo" class="visor-ruta">archivo.html</span>
+        </div>
+        <a id="btn-nueva-pestana" href="#" target="_blank" rel="noopener" class="btn-secundario">
+          Abrir en pestaña ↗
+        </a>
+      </div>
+
+      <div class="contenedor-iframe">
+        <iframe id="marco-documento" title="Visor de Análisis de Estructura"></iframe>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer-institucional">
+    <div class="contenedor">
+      <p>Portal de Revisión de Estructura Curricular · Primer Borrador · 2026</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
