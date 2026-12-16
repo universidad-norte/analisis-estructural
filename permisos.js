@@ -81,10 +81,10 @@ const CONFIG_PORTAL = {
     "victor.fuentes@un.edu.mx": ["Analisis_Estructura_Víctor_Fuentes_Sepúlveda.html"],
     "victor.molinad@un.edu.mx": ["Analisis_Estructura_Víctor_Eliud_Molina_Dávila.html"],
     "martin.rodriguez@un.edu.mx": ["Analisis_Estructura_Area_Humanidades.html"],
-    "pablo.chapa@un.edu.mx": ["Analisis_Estructura_Area_Informática.html"]
-    "pablo.chapa@un.edu.mx": ["Analisis_Estructura_Area_Ingeniería.html"]
+    "pablo.chapa@un.edu.mx": ["Analisis_Estructura_Area_Informática.html"],
+    "pablo.chapa@un.edu.mx": ["Analisis_Estructura_Area_Ingeniería.html"],
     "nidia.ceballos@un.edu.mx": ["Analisis_Estructura_Area_Leyes.html"],
-    "martha.cruz@un.edu.mx": ["Analisis_Estructura_Area_Posgrado.html],
+    "martha.cruz@un.edu.mx": ["Analisis_Estructura_Area_Posgrado.html"],
     "gregorio.pena@un.edu.mx":["Analisis_Estructura_Area_Preparatoria.html"],
     "guillermo.rosales@un.edu.mx":["Analisis_Estructura_Area_Psicología.html"]
   }
