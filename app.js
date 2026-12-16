@@ -1,7 +1,139 @@
-// Carpeta donde se encuentran los archivos HTML (tal como aparece en tu captura)
+// =========================================================================
+// 1. CONFIGURACIÓN GENERAL Y LISTADO DE ARCHIVOS
+// =========================================================================
 const CARPETA_BASE = "202603 (SepDic2026)";
+const AWS_ENDPOINT = "https://35r4arx1n8.execute-api.mx-central-1.amazonaws.com/default/AutenticacionAnalisisEstructura";
+const STORAGE_KEY = "estructura_202603_email";
 
-// Listado exacto de los 25 archivos de la imagen
+// Lista blanca de correos autorizados para entrar al portal
+const ALLOWED_EMAILS = [
+  "adrian.garza@un.edu.mx",
+  "adriana.villalobosa@un.edu.mx",
+  "alberto.garzar@un.edu.mx",
+  "alberto.melchorg@un.edu.mx",
+  "amaranta.chavezr@un.edu.mx",
+  "ana.alvarezr@un.edu.mx",
+  "ana.verdind@un.edu.mx",
+  "andres.martinezh@un.edu.mx",
+  "angel.hernandezp@un.edu.mx",
+  "angel.sanchezg@un.edu.mx",
+  "antonio.hernandez@un.edu.mx",
+  "arturo.ortizn@un.edu.mx",
+  "arturo.parram@un.edu.mx",
+  "beatriz.valadezr@un.edu.mx",
+  "carla.salasl@un.edu.mx",
+  "carlos.beltrana@un.edu.mx",
+  "carlos.puig@un.edu.mx",
+  "carmen.castro@un.edu.mx",
+  "carolina.cavazosd@un.edu.mx",
+  "cesar.contreras@un.edu.mx",
+  "cielo.alvarezd@un.edu.mx",
+  "cinthia.moncada@un.edu.mx",
+  "claudia.aguilera@un.edu.mx",
+  "daniel.hopec@un.edu.mx",
+  "daniel.vazquezt@un.edu.mx",
+  "dario.gueld@un.edu.mx",
+  "david.corpusm@un.edu.mx",
+  "david.floresb@un.edu.mx",
+  "diana.ipinas@un.edu.mx",
+  "diego.sandovalp@un.edu.mx",
+  "edgar.rodriguezc@un.edu.mx",
+  "eduardo.gonzalezm@un.edu.mx",
+  "elda.villarrealm@un.edu.mx",
+  "elza.lujans@un.edu.mx",
+  "erik.palaciosg@un.edu.mx",
+  "erika.deleong@un.edu.mx",
+  "erika.hernandezc@un.edu.mx",
+  "eugenia.hernandez@un.edu.mx",
+  "fany.sancheze@un.edu.mx",
+  "fernando.elizondop@un.edu.mx",
+  "frida.ruizm@un.edu.mx",
+  "gabriela.castros@un.edu.mx",
+  "gabriela.gonzalezc@un.edu.mx",
+  "gregorio.pena@un.edu.mx",
+  "guadalupe.ramirezm@un.edu.mx",
+  "guillermo.floresr@un.edu.mx",
+  "guillermo.gutierrezh@un.edu.mx",
+  "guillermo.juarez@un.edu.mx",
+  "guillermo.rosales@un.edu.mx",
+  "hector.martinezt@un.edu.mx",
+  "humberto.mendozam@un.edu.mx",
+  "iran.briones@un.edu.mx",
+  "janet.tenorio@un.edu.mx",
+  "jesus.berlangar@un.edu.mx",
+  "jesus.franco@un.edu.mx",
+  "jesus.garcias@un.edu.mx",
+  "jesus.garzad@un.edu.mx",
+  "jesus.montanezg@un.edu.mx",
+  "jesus.villalobose@un.edu.mx",
+  "jonathan.haro@un.edu.mx",
+  "jorge.calderonm@un.edu.mx",
+  "jorge.carrizales@un.edu.mx",
+  "jorge.murillor@un.edu.mx",
+  "josefina.arreozolaf@un.edu.mx",
+  "juan.castros@un.edu.mx",
+  "juan.padillaa@un.edu.mx",
+  "juan.tellor@un.edu.mx",
+  "karen.valtierrah@un.edu.mx",
+  "karla.hernandez@un.edu.mx",
+  "laura.sosan@un.edu.mx",
+  "lorena.sanchez@un.edu.mx",
+  "lourdes.garcias@un.edu.mx",
+  "luiscarlos.perezg@un.edu.mx",
+  "magda.garza@un.edu.mx",
+  "manuel.garciaa@un.edu.mx",
+  "mariaelena.perez@un.edu.mx",
+  "mariaelena.zarazuad@un.edu.mx",
+  "mariana.itriagom@un.edu.mx",
+  "maribel.morales@un.edu.mx",
+  "mario.sosap@un.edu.mx",
+  "martha.cruz@un.edu.mx",
+  "martha.flores@un.edu.mx",
+  "martha.herrera@un.edu.mx",
+  "martin.rodriguez@un.edu.mx",
+  "mayra.bazana@un.edu.mx",
+  "miguel.rios@un.edu.mx",
+  "mircaya.delagarzav@un.edu.mx",
+  "miriam.novakv@un.edu.mx",
+  "nailea.garciap@un.edu.mx",
+  "nancy.acosta@un.edu.mx",
+  "nancy.hernandez@un.edu.mx",
+  "nayely.castrog@un.edu.mx",
+  "nicolas.gonzalez@un.edu.mx",
+  "nidia.ceballos@un.edu.mx",
+  "osmel.pereza@un.edu.mx",
+  "osney.pereza@un.edu.mx",
+  "ovidio.valdezg@un.edu.mx",
+  "pablo.chapa@un.edu.mx",
+  "pedro.baezr@un.edu.mx",
+  "priscila.maldonadom@un.edu.mx",
+  "rafael.floresh@un.edu.mx",
+  "ramiro.floresr@un.edu.mx",
+  "ramon.martinez@un.edu.mx",
+  "raquel.rodriguezg@un.edu.mx",
+  "raul.gutierrezl@un.edu.mx",
+  "ricardo.elizaldeh@un.edu.mx",
+  "rolando.garzam@un.edu.mx",
+  "rosa.icela.ruiz@un.edu.mx",
+  "ruben.gonzalezs@un.edu.mx",
+  "ruben.rossellt@un.edu.mx",
+  "salvador.salinasj@un.edu.mx",
+  "samuel.garcial@un.edu.mx",
+  "sandra.delap@un.edu.mx",
+  "sandra.vacap@un.edu.mx",
+  "saul.perezr@un.edu.mx",
+  "servando.delarosab@un.edu.mx",
+  "silvia.nieto@un.edu.mx",
+  "sonia.luna@un.edu.mx",
+  "teresa.escobar@un.edu.mx",
+  "ulises.lopez@un.edu.mx",
+  "victor.blancor@un.edu.mx",
+  "victor.fuentes@un.edu.mx",
+  "victor.molinad@un.edu.mx",
+  "yahir.carlosm@un.edu.mx"
+];
+
+// Listado exacto de los 25 archivos de la carpeta 202603 (SepDic2026)
 const ARCHIVOS_ANALISIS = [
   { archivo: "Analisis_Estructura_Antonio_Hernández_Cisneros.html", nombre: "Antonio Hernández Cisneros", tipo: "docente" },
   { archivo: "Analisis_Estructura_Area_Humanidades.html", nombre: "Área Humanidades", tipo: "area" },
@@ -30,7 +162,16 @@ const ARCHIVOS_ANALISIS = [
   { archivo: "Analisis_Estructura_Víctor_Fuentes_Sepúlveda.html", nombre: "Víctor Fuentes Sepúlveda", tipo: "docente" }
 ];
 
-// Referencias del DOM
+// =========================================================================
+// 2. REFERENCIAS DEL DOM
+// =========================================================================
+const vistaLogin = document.getElementById("vista-login");
+const vistaDashboard = document.getElementById("vista-dashboard");
+const sesionActiva = document.getElementById("sesion-activa");
+const usuarioCorreo = document.getElementById("usuario-correo");
+const btnLogout = document.getElementById("btn-logout");
+const mensajeLogin = document.getElementById("mensaje-login");
+
 const gridTarjetas = document.getElementById("grid-tarjetas");
 const buscador = document.getElementById("buscador");
 const filtroTipo = document.getElementById("filtro-tipo");
@@ -44,12 +185,95 @@ const visorArchivo = document.getElementById("visor-archivo");
 const btnNuevaPestana = document.getElementById("btn-nueva-pestana");
 const btnRegresar = document.getElementById("btn-regresar");
 
-// Construye la ruta segura respetando espacios y acentos en GitHub Pages / servidores web
+// =========================================================================
+// 3. AUTENTICACIÓN CON GOOGLE Y CONTROL DE ACCESO
+// =========================================================================
+function mostrarMensajeLogin(texto, tipo = "error") {
+  mensajeLogin.textContent = texto;
+  mensajeLogin.className = `mensaje-login ${tipo === "info" ? "info" : ""}`;
+  mensajeLogin.classList.remove("oculto");
+}
+
+function parseJwt(token) {
+  const base64Url = token.split(".")[1];
+  const base64 = base64Url.replace(/-/g, "+").replace(/_/g, "/");
+  const jsonPayload = decodeURIComponent(
+    window.atob(base64).split("").map((c) => "%" + ("00" + c.charCodeAt(0).toString(16)).slice(-2)).join("")
+  );
+  return JSON.parse(jsonPayload);
+}
+
+// Callback global que invoca Google Identity Services
+window.handleCredentialResponse = async function (response) {
+  mostrarMensajeLogin("Verificando credenciales institucionales...", "info");
+
+  try {
+    const res = await fetch(AWS_ENDPOINT, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ token: response.credential })
+    });
+
+    const data = await res.json();
+    const email = (data.email || "").toLowerCase().trim();
+
+    if (data.success && ALLOWED_EMAILS.includes(email)) {
+      localStorage.setItem(STORAGE_KEY, email);
+      activarDashboard(email);
+    } else if (data.success && !ALLOWED_EMAILS.includes(email)) {
+      localStorage.removeItem(STORAGE_KEY);
+      mostrarMensajeLogin(`El correo ${email} no está registrado en la lista de acceso de este portal.`);
+    } else {
+      localStorage.removeItem(STORAGE_KEY);
+      mostrarMensajeLogin("Acceso denegado: " + (data.message || "Cuenta no autorizada."));
+    }
+  } catch (error) {
+    // Respaldo por si el endpoint AWS bloquea CORS desde un nuevo dominio/subcarpeta
+    console.warn("Validando localmente mediante JWT:", error);
+    try {
+      const payload = parseJwt(response.credential);
+      const email = (payload.email || "").toLowerCase().trim();
+
+      if (payload.email_verified && ALLOWED_EMAILS.includes(email)) {
+        localStorage.setItem(STORAGE_KEY, email);
+        activarDashboard(email);
+      } else {
+        mostrarMensajeLogin(`El correo ${email} no tiene permisos para acceder a este portal.`);
+      }
+    } catch (jwtError) {
+      mostrarMensajeLogin("Ocurrió un error al validar tu cuenta de Google. Intenta nuevamente.");
+    }
+  }
+};
+
+function activarDashboard(email) {
+  mensajeLogin.classList.add("oculto");
+  vistaLogin.classList.add("oculto");
+  vistaDashboard.classList.remove("oculto");
+
+  sesionActiva.classList.remove("oculto");
+  usuarioCorreo.textContent = email;
+
+  renderizarTarjetas(ARCHIVOS_ANALISIS);
+}
+
+function cerrarSesion() {
+  localStorage.removeItem(STORAGE_KEY);
+  marcoDocumento.src = "about:blank";
+  vistaVisor.classList.add("oculto");
+  vistaListado.classList.remove("oculto");
+  vistaDashboard.classList.add("oculto");
+  sesionActiva.classList.add("oculto");
+  vistaLogin.classList.remove("oculto");
+}
+
+// =========================================================================
+// 4. LÓGICA DEL DASHBOARD Y VISOR INTERNO
+// =========================================================================
 function obtenerRutaCompleta(nombreArchivo) {
   return `${encodeURIComponent(CARPETA_BASE)}/${encodeURIComponent(nombreArchivo)}`;
 }
 
-// Renderiza las tarjetas en pantalla
 function renderizarTarjetas(lista) {
   gridTarjetas.innerHTML = "";
   contadorResultados.textContent = `${lista.length} documento${lista.length === 1 ? "" : "s"}`;
@@ -82,7 +306,6 @@ function renderizarTarjetas(lista) {
   });
 }
 
-// Abre el archivo HTML seleccionado dentro del visor interno
 function abrirDocumento(item) {
   const ruta = obtenerRutaCompleta(item.archivo);
 
@@ -96,14 +319,12 @@ function abrirDocumento(item) {
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
-// Regresa al listado principal de tarjetas
 function regresarAlListado() {
   marcoDocumento.src = "about:blank";
   vistaVisor.classList.add("oculto");
   vistaListado.classList.remove("oculto");
 }
 
-// Filtra por texto y categoría
 function aplicarFiltros() {
   const texto = buscador.value.trim().toLowerCase();
   const categoria = filtroTipo.value;
@@ -121,10 +342,17 @@ function aplicarFiltros() {
   renderizarTarjetas(filtrados);
 }
 
-// Eventos
+// =========================================================================
+// 5. EVENTOS E INICIALIZACIÓN
+// =========================================================================
 buscador.addEventListener("input", aplicarFiltros);
 filtroTipo.addEventListener("change", aplicarFiltros);
 btnRegresar.addEventListener("click", regresarAlListado);
+btnLogout.addEventListener("click", cerrarSesion);
 
-// Carga inicial
-renderizarTarjetas(ARCHIVOS_ANALISIS);
+window.addEventListener("DOMContentLoaded", () => {
+  const correoGuardado = localStorage.getItem(STORAGE_KEY);
+  if (correoGuardado && ALLOWED_EMAILS.includes(correoGuardado)) {
+    activarDashboard(correoGuardado);
+  }
+});
