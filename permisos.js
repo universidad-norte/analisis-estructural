@@ -12,7 +12,7 @@
  */
 
 const CONFIG_PORTAL = {
-  CARPETA_BASE: "202603 (SepDic2026)",
+  CARPETA_BASE: "paginas\\202603 (SepDic2026)",
   AWS_ENDPOINT: "https://35r4arx1n8.execute-api.mx-central-1.amazonaws.com/default/AutenticacionAnalisisEstructura", // <-- Reemplaza por tu nueva URL de AWS
   
 // Lista de Administradores (todos tienen acceso total a TODAS las páginas internas)
