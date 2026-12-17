@@ -164,7 +164,12 @@ function actualizarOpcionesFiltro(lista) {
 }
 
 function obtenerRutaCompleta(nombreArchivo) {
-  return `${encodeURIComponent(CARPETA_BASE)}/${encodeURIComponent(nombreArchivo)}`;
+  const rutaCarpetas = CARPETA_BASE
+    .split("/")
+    .map((segmento) => encodeURIComponent(segmento))
+    .join("/");
+
+  return `${rutaCarpetas}/${encodeURIComponent(nombreArchivo)}`;
 }
 
 function renderizarTarjetas(lista) {
