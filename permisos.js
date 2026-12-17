@@ -19,7 +19,8 @@ const CONFIG_PORTAL = {
   ADMINISTRADORES: [
     "ricardo.elizaldeh@un.edu.mx",
     "ovidio.valdezg@un.edu.mx",
-    "magda.garza@un.edu.mx"
+    "marcelo.gonzalez@un.edu.mx",
+    "jaime.delgado@un.edu.mx"
   ],
   // Catálogo maestro de páginas internas disponibles en la carpeta
   CATALOGO_PAGINAS: [
